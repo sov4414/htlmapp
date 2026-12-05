@@ -168,13 +168,6 @@
     overflow-y: auto;
     margin-bottom: 12px;
   }
-  .flash-msg {
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--o-color);
-    min-height: 20px;
-    margin-bottom: 6px;
-  }
   .question-text {
     font-size: 19px;
     line-height: 1.65;
@@ -309,7 +302,6 @@
     </div>
 
     <div class="card-box">
-      <div class="flash-msg" id="flash-msg"></div>
       <div class="question-text" id="question-text"></div>
       <div class="result-area" id="result-area" style="display:none;">
         <div class="result-title" id="result-title">不正解…</div>
@@ -441,7 +433,6 @@
     wrongCount = 0;
     wrongQuestions = [];
     isWaitingNext = false;
-    document.getElementById('flash-msg').textContent = "";
     updateStats();
     showScreen('screen-quiz');
     showQuestion();
@@ -477,13 +468,11 @@
 
     if (ans === correct) {
       // 正解時は即座に次の問題へ
-      document.getElementById('flash-msg').textContent = `⭕ Q${currentIndex + 1} 正解！`;
       currentIndex += 1;
       updateStats();
       showQuestion();
     } else {
       // 不正解時は解説を表示して待機
-      document.getElementById('flash-msg').textContent = "";
       wrongCount += 1;
       wrongQuestions.push(row);
 
@@ -511,7 +500,6 @@
   // 前の問題へ
   function prevQuestion() {
     if (currentIndex > 0) {
-      document.getElementById('flash-msg').textContent = "";
       currentIndex -= 1;
       showQuestion();
     }
